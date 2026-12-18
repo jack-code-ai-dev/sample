@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<!-- saved from url=(0130)file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>바이브 코딩 — 말로 설명하면 앱이 됩니다</title>
+<meta name="claude:search" content="바이브 코딩(vibe coding)을 소개하는 한국어 랜딩 페이지입니다. 원하는 것을 자연어로 설명하면 AI가 코드를 만들어 주는 개발 방식을 설명하고, 프롬프트가 코드와 미리보기로 바뀌는 데모, 작업 흐름, 장점과 주의점, 자주 묻는 질문을 담고 있습니다. 밝은 라벤더 바탕에 보라색 포인트를 쓴 깔끔한 디자인입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5ff;--surface:#ffffff;--ink:#1b1740;--muted:#5d5a7d;--line:#e0ddf5;
+  --accent:#5b3df5;--accent-ink:#ffffff;--mint:#12a58a;--sun:#f5a524;--code-bg:#17143a;--code-ink:#d9d6ff;
+  --shadow:0 18px 50px -20px rgba(60,40,160,.35);
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;--bg:#12102b;--surface:#1c1940;--ink:#efeeff;--muted:#a9a6cf;--line:#2e2a5c;
+    --accent:#8b74ff;--accent-ink:#12102b;--mint:#3fd9bb;--code-bg:#0d0b21;--shadow:0 18px 50px -20px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#12102b;--surface:#1c1940;--ink:#efeeff;--muted:#a9a6cf;--line:#2e2a5c;
+  --accent:#8b74ff;--accent-ink:#12102b;--mint:#3fd9bb;--code-bg:#0d0b21;--shadow:0 18px 50px -20px rgba(0,0,0,.7);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--accent)}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500;transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:1rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px var(--accent)}
+.btn-ghost{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{padding:8px 16px;font-size:.9rem}
+
+/* hero */
+.hero{padding:72px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;margin:0 0 22px}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 32px;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:22px;font-size:.9rem;color:var(--muted)}
+
+/* demo */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.demo-bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.demo-bar span{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.prompt{padding:16px 18px;border-bottom:1px solid var(--line);min-height:84px;font-size:.98rem}
+.prompt small{display:block;color:var(--muted);font-size:.8rem;margin-bottom:4px}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-.2em;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:250px}
+pre{margin:0;padding:16px;background:var(--code-bg);color:var(--code-ink);font:400 .78rem/1.7 var(--mono);overflow-x:auto;white-space:pre}
+pre b{color:#9ee6d5;font-weight:400}pre em{color:#ffc978;font-style:normal}
+pre span{display:block;opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .35s}
+pre span.on{opacity:1;transform:none}
+.preview{padding:18px;display:flex;align-items:center;justify-content:center}
+.todo{width:100%;max-width:230px;opacity:0;transform:scale(.96);transition:opacity .5s,transform .5s}
+.todo.on{opacity:1;transform:none}
+.todo h4{margin:0 0 10px;font-size:1rem}
+.todo label{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:.9rem;cursor:pointer;transition:background .2s}
+.todo label:hover{background:var(--bg)}
+.todo input{accent-color:var(--accent);width:16px;height:16px}
+.todo input:checked+span{text-decoration:line-through;color:var(--muted)}
+.replay{margin:0;padding:10px 16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.replay button{font:inherit;background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:4px 8px}
+
+/* sections */
+section{padding:88px 0}
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.25;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+.sec-lead{color:var(--muted);font-size:1.08rem;max-width:36em;margin:0 0 48px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.quote{font-size:1.25rem;font-weight:500;line-height:1.6;border-left:4px solid var(--accent);padding-left:20px;margin:0}
+.quote cite{display:block;margin-top:12px;font-size:.9rem;color:var(--muted);font-style:normal}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:1.1rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{border-radius:20px;padding:32px;border:1px solid var(--line);background:var(--surface)}
+.box.good{border-top:5px solid var(--mint)}.box.warn{border-top:5px solid var(--sun)}
+.box h3{margin:0 0 16px;font-size:1.3rem}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin-bottom:12px}
+.box li strong{display:block}
+.box li span{color:var(--muted);font-size:.95rem}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tip{padding:26px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+.tip h3{margin:0 0 8px;font-size:1.1rem}.tip p{margin:0;color:var(--muted);font-size:.95rem}
+.tip code{font-family:var(--mono);font-size:.85em;background:var(--code-bg);color:var(--code-ink);padding:2px 7px;border-radius:6px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:1.05rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--accent);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--muted);max-width:44em}
+.final{text-align:center;padding:96px 0}
+.final .box2{background:var(--accent);color:var(--accent-ink);border-radius:28px;padding:64px 24px}
+.final h2{margin-bottom:12px}.final p{margin:0 auto 28px;max-width:30em;opacity:.9}
+.final .btn{background:var(--accent-ink);color:var(--accent)}
+footer{padding:32px 0 40px;color:var(--muted);font-size:.88rem;text-align:center;border-top:1px solid var(--line)}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:30}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero{padding:48px 0 64px}
+  .hero-grid,.two,.pros-cons{grid-template-columns:1fr}
+  .hero-grid{gap:40px}
+  .loop{grid-template-columns:1fr 1fr}
+  .tips{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+@media (max-width:520px){
+  .split{grid-template-columns:1fr}
+  .loop{grid-template-columns:1fr}
+  .box{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .caret{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" style="width: 0%;"></div>
+<header>
+  <nav class="wrap" aria-label="주요 메뉴">
+    <a class="logo" href="file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html#top">vibe<i>.</i>coding</a>
+    <ul>
+      <li><a href="file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html#what">바이브 코딩이란</a></li>
+      <li><a href="file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html#flow">작업 흐름</a></li>
+      <li><a href="file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html#pros">장점과 주의점</a></li>
+      <li><a href="file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html#start">시작하기</a></li>
+      <li><a href="file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm" href="file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html#start">시작하기</a>
+  </nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>말로 설명하면,<br>앱이 만들어집니다.</h1>
+      <p class="lead">바이브 코딩은 만들고 싶은 것을 자연어로 설명하고, AI가 쓴 코드를 실행해 보며 다듬어 가는 개발 방식입니다. 문법보다 아이디어에 먼저 집중할 수 있어요.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html#start">첫 프로젝트 시작하기</a>
+        <a class="btn btn-ghost" href="file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html#what">더 알아보기</a>
+      </div>
+      <p class="note">오른쪽 데모에서 프롬프트가 코드와 화면으로 바뀌는 과정을 확인해 보세요.</p>
+    </div>
+
+    <div class="demo" aria-label="바이브 코딩 데모">
+      <div class="demo-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="prompt"><small>내가 쓴 프롬프트</small><span id="typed">오늘 할 일을 체크할 수 있는 간단한 투두 카드를 만들어 줘. 깔끔하고 모바일에서도 잘 보이게.</span><span class="caret" aria-hidden="true"></span></div>
+      <div class="split">
+        <pre id="code" aria-label="AI가 생성한 코드"><span class="on">&lt;<b>div</b> <em>class</em>="todo"&gt;</span><span class="on">  &lt;<b>h4</b>&gt;오늘 할 일&lt;/<b>h4</b>&gt;</span><span class="on">  &lt;<b>label</b>&gt;&lt;<b>input</b> <em>type</em>="checkbox"&gt;</span><span class="on">    아침 산책 30분&lt;/<b>label</b>&gt;</span><span class="on">  &lt;<b>label</b>&gt;&lt;<b>input</b> <em>type</em>="checkbox"&gt;</span><span class="on">    랜딩 페이지 만들기&lt;/<b>label</b>&gt;</span><span class="on">  &lt;<b>label</b>&gt;&lt;<b>input</b> <em>type</em>="checkbox"&gt;</span><span class="on">    친구에게 데모 보여주기&lt;/<b>label</b>&gt;</span><span class="on">&lt;/<b>div</b>&gt;</span></pre>
+        <div class="preview">
+          <div class="todo on" id="todo">
+            <h4>오늘 할 일</h4>
+            <label><input type="checkbox"><span>아침 산책 30분</span></label>
+            <label><input type="checkbox"><span>랜딩 페이지 만들기</span></label>
+            <label><input type="checkbox"><span>친구에게 데모 보여주기</span></label>
+          </div>
+        </div>
+      </div>
+      <p class="replay"><span id="status">완성! 체크박스를 직접 눌러 보세요.</span><button type="button" id="replay">다시 보기</button></p>
+    </div>
+  </div>
+</div>
+
+<section id="what" class="alt">
+  <div class="wrap two">
+    <div class="rv in">
+      <h2>코드를 직접 쓰는 대신,<br>의도를 전달합니다.</h2>
+      <p class="sec-lead" style="margin-bottom:0">바이브 코딩에서 개발자의 일은 한 줄 한 줄 타이핑하는 것이 아니라, 무엇을 만들지 정하고 결과를 확인하고 방향을 잡는 것입니다. 코드는 AI가 쓰고, 사람은 “느낌(vibe)”이 맞는지 판단합니다.</p>
+    </div>
+    <figure class="rv in" style="margin:0;--d:.12s">
+      <blockquote class="quote">코드가 존재한다는 사실조차 잊고, 분위기에 몸을 맡기는 새로운 코딩 방식.
+        <cite>2025년 2월, 안드레이 카르파시가 소셜 미디어에서 이 용어를 소개했습니다.</cite>
+      </blockquote>
+    </figure>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <h2 class="rv in">설명하고, 실행하고, 고칩니다.</h2>
+    <p class="sec-lead rv in" style="--d:.08s">바이브 코딩은 짧은 반복으로 굴러갑니다. 한 번에 완벽하게 요청하려 하기보다, 작게 만들고 빠르게 확인하세요.</p>
+    <div class="loop">
+      <div class="step rv in"><div class="n">1</div><h3>설명하기</h3><p>만들고 싶은 기능과 분위기를 평소 말투로 적습니다.</p></div>
+      <div class="step rv in" style="--d:.1s"><div class="n">2</div><h3>생성하기</h3><p>AI가 코드를 작성하고 필요한 파일을 만듭니다.</p></div>
+      <div class="step rv in" style="--d:.2s"><div class="n">3</div><h3>실행하기</h3><p>결과 화면을 직접 눌러 보며 의도와 맞는지 확인합니다.</p></div>
+      <div class="step rv in" style="--d:.3s"><div class="n">4</div><h3>다듬기</h3><p>“버튼을 더 크게”, “오류 고쳐 줘”처럼 수정을 요청합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pros" class="alt">
+  <div class="wrap">
+    <h2 class="rv in">빠르지만, 맹신하면 곤란합니다.</h2>
+    <p class="sec-lead rv in" style="--d:.08s">장점과 한계를 함께 알아야 바이브 코딩을 제대로 쓸 수 있어요.</p>
+    <div class="pros-cons">
+      <div class="box good rv in">
+        <h3>이럴 때 강력해요</h3>
+        <ul>
+          <li><strong>아이디어를 바로 검증</strong><span>프로토타입을 몇 시간, 때로는 몇 분 만에 만들 수 있습니다.</span></li>
+          <li><strong>진입 장벽이 낮음</strong><span>디자이너, 기획자, 학생도 직접 도구를 만들 수 있습니다.</span></li>
+          <li><strong>반복 작업 자동화</strong><span>나만 쓰는 작은 스크립트와 도구를 부담 없이 만듭니다.</span></li>
+        </ul>
+      </div>
+      <div class="box warn rv in" style="--d:.12s">
+        <h3>이것만은 조심하세요</h3>
+        <ul>
+          <li><strong>코드를 이해하지 못한 채 배포</strong><span>보안, 개인정보, 결제처럼 중요한 부분은 반드시 검토하세요.</span></li>
+          <li><strong>유지보수의 어려움</strong><span>구조를 모르면 프로젝트가 커질수록 수정이 어려워집니다.</span></li>
+          <li><strong>그럴듯한 오류</strong><span>AI가 틀린 코드를 자신 있게 내놓을 수 있어 테스트가 필요합니다.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2 class="rv in">오늘 바로 시작하는 세 가지 팁</h2>
+    <p class="sec-lead rv in" style="--d:.08s">대화형 AI나 AI 코딩 도구 중 편한 것을 하나 고르고, 작은 것부터 만들어 보세요.</p>
+    <div class="tips">
+      <div class="tip rv in"><h3>작게 시작하세요</h3><p>“투두 앱 하나”처럼 한 화면짜리 목표로 시작하면 흐름을 빨리 익힙니다.</p></div>
+      <div class="tip rv in" style="--d:.1s"><h3>구체적으로 말하세요</h3><p>누가 쓰는지, 어떤 화면인지, 어떤 느낌인지 적을수록 결과가 좋아집니다. 예: <code>모바일 우선, 보라색 포인트</code></p></div>
+      <div class="tip rv in" style="--d:.2s"><h3>오류도 그대로 전달하세요</h3><p>에러 메시지를 복사해 붙여 넣고 “왜 안 되는지 설명하고 고쳐 줘”라고 요청해 보세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap" style="max-width:820px">
+    <h2 class="rv in">자주 묻는 질문</h2>
+    <div class="rv in" style="--d:.1s;margin-top:32px">
+      <details><summary>프로그래밍을 전혀 몰라도 되나요?</summary><p>간단한 도구는 가능합니다. 다만 규모가 커지거나 서비스로 공개하려면 기본적인 코드 읽기와 테스트 습관이 큰 도움이 됩니다.</p></details>
+      <details><summary>개발자의 일자리를 대체하나요?</summary><p>반복적인 구현은 줄어들지만, 문제 정의, 설계, 검토, 책임은 여전히 사람의 몫입니다. 개발자에게는 오히려 생산성 도구에 가깝습니다.</p></details>
+      <details><summary>어떤 프로젝트에 어울리나요?</summary><p>프로토타입, 개인 도구, 소규모 웹 페이지, 데이터 정리 스크립트처럼 범위가 작고 결과를 바로 확인할 수 있는 일에 잘 맞습니다.</p></details>
+      <details><summary>만든 결과물을 믿어도 되나요?</summary><p>실행해 보고 직접 테스트하세요. 특히 보안과 개인정보가 걸린 코드는 전문가의 리뷰를 거치는 것이 안전합니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <div class="box2 rv in">
+      <h2>머릿속 아이디어를 꺼낼 시간입니다.</h2>
+      <p>오늘 만들고 싶은 것을 한 문장으로 적어 보세요. 첫 번째 결과물은 생각보다 빨리 나옵니다.</p>
+      <a class="btn" href="file:///D:/Users/Download/%EB%B0%94%EC%9D%B4%EB%B8%8C%20%EC%BD%94%EB%94%A9%20%EB%9E%9C%EB%94%A9%20%ED%8E%98%EC%9D%B4%EC%A7%80.html#top">처음으로 돌아가기</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">바이브 코딩 소개 페이지</div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll reveal
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // scroll progress
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // hero demo
+  var text = '오늘 할 일을 체크할 수 있는 간단한 투두 카드를 만들어 줘. 깔끔하고 모바일에서도 잘 보이게.';
+  var typed = document.getElementById('typed');
+  var lines = document.querySelectorAll('#code span');
+  var todo = document.getElementById('todo');
+  var status = document.getElementById('status');
+  var timers = [];
+
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    typed.textContent = '';
+    lines.forEach(function(l){ l.classList.remove('on'); });
+    todo.classList.remove('on');
+    status.textContent = '프롬프트를 입력하는 중…';
+  }
+  function showAll(){
+    typed.textContent = text;
+    lines.forEach(function(l){ l.classList.add('on'); });
+    todo.classList.add('on');
+    status.textContent = '완성! 체크박스를 직접 눌러 보세요.';
+  }
+  function play(){
+    reset();
+    if (reduce) { showAll(); return; }
+    var i = 0;
+    (function type(){
+      if (i <= text.length) { typed.textContent = text.slice(0, i++); later(type, 38); }
+      else {
+        status.textContent = '코드를 생성하는 중…';
+        lines.forEach(function(l, k){ later(function(){ l.classList.add('on'); }, 160 * (k + 1)); });
+        later(function(){ todo.classList.add('on'); status.textContent = '완성! 체크박스를 직접 눌러 보세요.'; }, 160 * lines.length + 400);
+      }
+    })();
+  }
+  document.getElementById('replay').addEventListener('click', play);
+  later(play, 400);
+})();
+</script>
+
+
+</body></html>
